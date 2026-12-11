@@ -1,5 +1,5 @@
 # 03-interpret.R
-# Interpretation of the final model (protocol section 7.5): funcml interpret()
+# Interpretation of the final model: funcml interpret()
 # methods (partial dependence and ALE dropped 2026-10-09). estimate() is in 03b-estimate.R.
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/03-interpret.R
 # Lower N_CORES if memory is short.

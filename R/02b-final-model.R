@@ -1,5 +1,5 @@
 # 02b-final-model.R
-# Learner selection and final model (protocol sections 7.4-7.5).
+# Learner selection and final model.
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/02b-final-model.R
 # Input : data/processed/analysis.csv, results/cv-predictions.rds (02-model.R)
 # Output: results/final-model.rds   final learner refitted on all women
@@ -26,7 +26,7 @@ imp_all <- impute_fold(d, NULL, predictors, n_imp, seed0)$train
 final_fits <- lapply(fit_mi(imp_all, learner_set[[final_learner]], predictors, seed0),
                      serialisable)
 p_full <- predict_mi(final_fits, imp_all)
-stopifnot(cor(p_full, as.integer(d$y == "yes")) > 0)  # sign check (protocol 7.5)
+stopifnot(cor(p_full, as.integer(d$y == "yes")) > 0)  # sign check
 saveRDS(list(learner = final_learner, rule_selected = rule_selected, fits = final_fits,
              data = imp_all, cv_summary = cv_summary), "results/final-model.rds")
 fm <- readRDS("results/final-model.rds")

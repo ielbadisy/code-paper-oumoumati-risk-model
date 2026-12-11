@@ -1,5 +1,5 @@
 # 06-centre-profile.R
-# Outcome components and predictor recording by centre (protocol section 5.3):
+# Outcome components and predictor recording by centre:
 # evidence for differential ascertainment across centres.
 # Run from the repository root:  Rscript R/06-centre-profile.R
 # Input : data/processed/analysis.csv (from 01-clean.R)

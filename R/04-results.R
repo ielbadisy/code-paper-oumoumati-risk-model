@@ -1,5 +1,5 @@
 # 04-results.R
-# Tables and figures for the manuscript (protocol section 8). Figures are the
+# Tables and figures for the manuscript. Figures are the
 # funcml plot methods (compare, roc, calibration, dca, permute, shap)
 # applied to out-of-fold predictions and to the interpret() objects.
 # Run from the repository root:  Rscript R/04-results.R

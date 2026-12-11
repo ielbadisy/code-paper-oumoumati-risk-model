@@ -1,5 +1,5 @@
 # 03b-estimate.R
-# Standardised risk differences for each binary predictor (protocol section 7.5):
+# Standardised risk differences for each binary predictor:
 # plug-in g-computation on the final model with funcml estimate(); the
 # bootstrap refits BART n_boot times. Model-based, not causal effects.
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/03b-estimate.R

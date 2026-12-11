@@ -1,5 +1,5 @@
 # 07-smote.R
-# Sensitivity analysis S4 (protocol 7.6): SMOTE applied to each completed
+# Sensitivity analysis S4: SMOTE applied to each completed
 # training set inside the outer folds, compared with the same learners and
 # folds without rebalancing (repeats 1-5 of 02-model.R).
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/07-smote.R

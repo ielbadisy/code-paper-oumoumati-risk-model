@@ -1,5 +1,5 @@
 # utils.R
-# Shared definitions for 02-model.R, 03-interpret.R and 04-results.R (protocol sections 4 and 7).
+# Shared definitions for 02-model.R, 03-interpret.R and 04-results.R.
 
 # one thread per process: parallelism is across folds (02-model.R)
 Sys.setenv(OMP_NUM_THREADS = 1, R_RANGER_NUM_THREADS = 1)
@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
   library(xgboost)
 })
 
-# ---- predictors (protocol section 4) ----------------------------------------
+# ---- predictors -------------------------------------------------------------
 
 binary_vars <- c("rural", "consanguinity", "wanted_pregnancy", "prior_abortion",
                  "prior_adverse_outcome", "prior_caesarean", "family_diabetes",
@@ -23,7 +23,7 @@ numeric_vars <- c("age", "gravidity", "parity", "bmi", "booking_ga_weeks",
                   "sbp", "dbp", "hb_gdl", "platelets_k")
 factor_vars <- "education"
 predictors <- c(numeric_vars, binary_vars, factor_vars)
-# care-process markers, sensitivity analysis S5 only (protocol 7.6)
+# care-process markers, sensitivity analysis S5 only
 process_vars <- c("serology_done", "rubella_immune", "hb_missing", "platelets_missing")
 
 labels <- c(
@@ -55,7 +55,7 @@ load_analysis <- function(path = "data/processed/analysis.csv") {
   d
 }
 
-# ---- learners (protocol 7.1) ------------------------------------------------
+# ---- learners ---------------------------------------------------------------
 # grid: tuned by inner 5-fold CV on log loss; spec: fixed settings passed to fit()
 
 learner_set <- list(
@@ -103,7 +103,7 @@ stratified_folds <- function(y, v, seed) {
   f
 }
 
-# Multiple imputation inside a training set (protocol 7.2): chained equations
+# Multiple imputation inside a training set: chained equations
 # with predictive mean matching (mimar), outcome included as an imputation
 # predictor. Test rows are imputed by stacking them under the observed training
 # rows with their outcome set to missing, so the test outcome is never used;
@@ -176,7 +176,7 @@ predict_mi <- function(fits, tests) {
   rowMeans(sapply(seq_along(fits), function(i) prob_yes(fits[[i]], tests[[i]])))
 }
 
-# ---- performance (protocol 7.3) ---------------------------------------------
+# ---- performance ------------------------------------------------------------
 
 clip <- function(p) pmin(pmax(p, 1e-6), 1 - 1e-6)
 
@@ -213,7 +213,7 @@ summarise_repeats <- function(m, by = "learner") {
   do.call(rbind, out)
 }
 
-# selection rule (protocol 7.4)
+# selection rule
 select_learner <- function(summary) {
   ok <- summary[summary$slope >= 0.8 & summary$slope <= 1.2, ]
   if (nrow(ok) == 0) return("glmnet")
