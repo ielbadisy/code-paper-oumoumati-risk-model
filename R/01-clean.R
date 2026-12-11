@@ -7,7 +7,6 @@
 #         results/tables/outcome-components.csv
 #         results/tables/missingness.csv
 #         results/tables/hb-by-anaemia.csv  (audit of the 2025 model)
-# Rules are the ones written in protocol.md, section 4-6.
 
 suppressPackageStartupMessages({
   library(readxl)
@@ -82,7 +81,7 @@ y <- data.frame(centre = pred$centre, id = pred$id)
 for (k in names(comp)) y[[paste0("c_", k)]] <- yesno(pred[[comp[[k]]]])
 y <- y[!duplicated(y[c("centre", "id")]), ]
 
-# primary composite: incident complications only (protocol 5.1)
+# primary composite: incident complications only
 primary <- c("c_gdm", "c_gest_htn", "c_preeclampsia", "c_eclampsia",
              "c_haemorrhage", "c_infection", "c_preterm")
 y$y_primary <- as.integer(rowSums(y[primary], na.rm = TRUE) > 0)
@@ -212,7 +211,7 @@ base <- Reduce(function(a, b) merge(a, b, by = c("centre", "id"), all = TRUE), l
 base$dbp_ga <- NULL
 names(base)[names(base) == "weight_kg_ga"] <- "booking_ga_weeks"
 
-# findings of the first recorded clinical exam (protocol 4.2)
+# findings of the first recorded clinical exam
 ex1 <- as.data.frame(firstby(ex[!is.na(ex$order), ], by = c("centre", "id"), order = "order"))
 conj <- lower(removeaccents(ex1$excl_etatConjonctives))
 spec <- lower(removeaccents(ex1$excl_speculum))
@@ -241,7 +240,7 @@ biob <- Reduce(function(a, b) merge(a, b, by = c("centre", "id"), all = TRUE), l
 ))
 names(biob) <- sub("_ga$", "_month", names(biob))
 
-# care-process markers from the first biology record (protocol 4.3, S5 only);
+# care-process markers from the first biology record (S5 only);
 # records without a valid month are taken last
 bio$order1 <- ifelse(is.na(bio$month), 99, bio$month)
 bio1 <- as.data.frame(firstby(bio, by = c("centre", "id"), order = "order1"))

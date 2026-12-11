@@ -1,5 +1,5 @@
 # 02-model.R
-# Development and internal validation of the complication risk model (protocol section 7).
+# Development and internal validation of the complication risk model.
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/02-model.R
 # Set N_REPEATS=1 N_SENS_REPEATS=1 N_IMP=2 for a quick smoke run.
 # Input : data/processed/analysis.csv (from 01-clean.R)
@@ -63,7 +63,7 @@ saveRDS(cv$pred, "results/cv-predictions.rds")
 saveRDS(cv$spec, "results/cv-specs.rds")
 print(aggregate(secs ~ learner, cv$spec, sum))
 
-# ---- sensitivity analyses (protocol 7.6) -------------------------------------
+# ---- sensitivity analyses ---------------------------------------------------
 
 d_s2 <- d
 d_s2$hb_gdl[!is.na(d_s2$hb_gdl_month) & d_s2$hb_gdl_month > 4] <- NA

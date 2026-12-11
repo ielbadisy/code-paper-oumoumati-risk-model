@@ -2,11 +2,10 @@
 # Minimum sample size for a binary-outcome prediction model (Riley et al. criteria).
 # Run from the repository root:  Rscript R/00-sample-size.R
 # Output: results/tables/sample-size.csv
-# Inputs fixed in protocol.md, section 6.
 
 suppressPackageStartupMessages(library(testflow))
 
-n_params <- 27      # candidate predictor parameters (protocol section 4)
+n_params <- 27      # candidate predictor parameters
 phi      <- 0.133   # outcome proportion (103 / 776)
 c_stat   <- 0.70    # anticipated C statistic
 n_avail  <- 776

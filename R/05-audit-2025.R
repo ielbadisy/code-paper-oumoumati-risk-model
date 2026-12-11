@@ -1,5 +1,5 @@
 # 05-audit-2025.R
-# Audit of the 2025 analysis (protocol section 9), for the supplement.
+# Audit of the 2025 analysis, for the supplement.
 # Run from the repository root:  OMP_NUM_THREADS=1 Rscript R/05-audit-2025.R
 # Input : data/processed/analysis.csv
 #         data/audit-2025/maternalrisk_data_rabat.csv  (the 2025 analysis file)
