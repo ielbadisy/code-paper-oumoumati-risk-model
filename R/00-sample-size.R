@@ -31,7 +31,7 @@ s2 <- r2_cs / (r2_cs + 0.05 * max_r2)
 n2 <- n_params / ((s2 - 1) * log(1 - r2_cs / s2))
 
 # criterion 3: overall risk estimated within +/- 0.05 (95% Wilson interval)
-n3 <- suppressWarnings(sample_size_precision(
+n3 <- suppressWarnings(samplesizeprecision(
   endpoint = "binary", design = "one_sample", width = 0.05, p = phi,
   method = "wilson"))$n
 
