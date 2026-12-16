@@ -1,8 +1,7 @@
 # Analysis code: booking-visit risk of pregnancy complications (OUMOUMATI)
 
-R code for the paper **"Predicting pregnancy complications from booking-visit
-data in Moroccan primary care: development and internal validation of a risk
-model comparing eleven learners"** (submitted to _BMC Pregnancy and
+R code for the paper **"Development and internal validation of a risk prediction
+model for pregnancy complications in Moroccan primary care"** (submitted to _BMC Pregnancy and
 Childbirth_).
 
 The registry data are **not** included (see [`data/README.md`](data/README.md)).
@@ -55,20 +54,12 @@ Results in the paper were obtained with R 4.5.1 and:
 
 | Package | Version | Role |
 |---|---|---|
-| funcml | 0.9.5 | fitting, tuning, prediction, metrics, interpretation, figures |
+| funcml | 0.9.5 | all eleven learners, tuning, metrics, interpretation, figures |
 | mimar | 1.4.0 | multiple imputation |
 | basetable | 1.4.2 | data management |
 | testflow | 1.0.0 | sample size |
 | themis | 1.0.3 | SMOTE |
-| glmnet | 5.0 | elastic net |
-| earth | 5.3.5 | MARS |
-| kknn | 1.4.1 | k-nearest neighbors |
-| e1071 | 1.7-17 | support vector machine |
-| ranger | 0.18.0 | random forest |
-| xgboost | 3.2.1.1 | gradient boosting |
-| lightgbm | 4.6.0 | gradient boosting |
-| dbarts | 0.9-33 | BART |
-| densemlp | 0.7.1 | multilayer perceptron |
+| missknn | | k-nearest-neighbor imputation (audit only) |
 | readxl, ggplot2, patchwork, knitr | | reading workbooks, figures, tables |
 
 All are on CRAN. Older versions can be installed with
