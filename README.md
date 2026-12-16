@@ -1,7 +1,6 @@
 # Analysis code: booking-visit risk of pregnancy complications (OUMOUMATI)
 
-R code for the paper **"Development and internal validation of a risk prediction
-model for pregnancy complications in Moroccan primary care"** (submitted to _BMC Pregnancy and
+R code for the paper **"Development and internal validation of a booking-visit risk model for pregnancy complications in Moroccan primary care"** (submitted to _BMC Pregnancy and
 Childbirth_).
 
 The registry data are **not** included (see [`data/README.md`](data/README.md)).
