@@ -57,10 +57,13 @@ Results in the paper were obtained with R 4.5.1 and:
 | funcml | 0.9.5 | all eleven learners, tuning, metrics, interpretation, figures |
 | mimar | 1.4.0 | multiple imputation |
 | basetable | 1.4.2 | data management |
-| testflow | 1.0.0 | sample size |
+| testflow | 1.0.0 | sample size (the script needs 1.2.1 or later) |
 | themis | 1.0.3 | SMOTE |
 | missknn | | k-nearest-neighbor imputation (audit only) |
 | readxl, ggplot2, patchwork, knitr | | reading workbooks, figures, tables |
+
+With testflow 1.4.1, criterion 3 of the sample size gives 230 instead of 229. The
+required sample size (3983) is unchanged.
 
 All are on CRAN. Older versions can be installed with
 `remotes::install_version()`.
