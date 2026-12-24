@@ -1,11 +1,12 @@
-# Analysis code: booking-visit risk of pregnancy complications (OUMOUMATI)
+# Analysis code: pregnancy complications and routine antenatal care data (OUMOUMATI)
 
-R code for the paper **"Development and internal validation of a booking-visit risk model for pregnancy complications in Moroccan primary care"** (submitted to _BMC Pregnancy and
-Childbirth_).
+R code for the paper **"Development and internal validation of a risk model for
+pregnancy complications using routine antenatal care data in Moroccan primary
+care: a retrospective cohort study"**.
 
 The registry data are **not** included (see [`data/README.md`](data/README.md)).
-The code reproduces every table and figure of the paper and its Additional
-file 1 when the data are placed in `data/`.
+The code reproduces every table and figure of the paper and its online
+supplemental file 1 when the data are placed in `data/`.
 
 ## Scripts
 
@@ -14,7 +15,7 @@ Run from the repository root, in this order:
 | Script | Purpose | Output |
 |---|---|---|
 | `R/00-sample-size.R` | Minimum sample size (Riley et al.) | `results/tables/sample-size.csv` |
-| `R/01-clean.R` | Cleaning, booking values, outcome definition | `data/processed/analysis.csv`, flow, components, missingness |
+| `R/01-clean.R` | Cleaning, first-visit values, outcome definition | `data/processed/analysis.csv`, flow, components, missingness |
 | `R/02-model.R` | Eleven learners, 20 x 5-fold CV, nested imputation and tuning; S1-S3, S5-S7 | `results/cv-predictions.rds`, `results/sens-predictions.rds`, `results/cv-specs.rds` |
 | `R/02b-final-model.R` | Final BART fit on all women (m = 5) | `results/final-model.rds` |
 | `R/03-interpret.R` | Global and local explanations | `results/interpret.rds` |
@@ -24,7 +25,7 @@ Run from the repository root, in this order:
 | `R/06-centre-profile.R` | Recording by center | `results/tables/tableS-centre-profile.csv` |
 | `R/07-smote.R` | Sensitivity analysis S4 (SMOTE) | `results/smote-predictions.rds` |
 | `R/08-logistic.R` | Crude and adjusted odds ratios (Rubin's rules) | `results/tables/table4-logistic.csv` |
-| `R/09-supplement.R` | LaTeX tables of Additional file 1 | `results/supplement-tables/` |
+| `R/09-supplement.R` | LaTeX tables of online supplemental file 1 | `results/supplement-tables/` |
 | `R/10-centre-only.R` | Sensitivity analysis S8: the centre as the only predictor | `results/tables/` |
 
 ```sh
